@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>士兵001号 · 数值后台</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>士兵001号 · 可视化数值后台</h1>
+        <p>
+          在分组表单里修改参数后点击「保存到本机」，配置写入浏览器本地存储；打开或刷新游戏页面时会自动覆盖
+          <code>game-config.js</code> 的默认值。亦可导出 JSON 备份。
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn success" id="btnSave">保存到本机</button>
+        <button type="button" class="btn" id="btnExport">导出 JSON</button>
+        <button type="button" class="btn danger" id="btnClear">清除本地覆盖</button>
+        <button type="button" class="btn primary" id="btnPlay">打开游戏</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav class="nav" id="nav" aria-label="配置分组"></nav>
+      <main>
+        <div id="panels"></div>
+        <div id="statusBar" class="status-bar"></div>
+      </main>
+    </div>
+    <script src="./game-config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

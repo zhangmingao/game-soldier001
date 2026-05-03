@@ -1,0 +1,200 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1c2f;
+  --panel: #132743;
+  --line: #2f4f7f;
+  --text: #eff5ff;
+  --ok: #35d07f;
+  --warn: #f6b73c;
+  --danger: #ef5c5c;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft Yahei", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #355f98 0%, #0d1a2d 65%);
+  color: var(--text);
+}
+
+.game-shell {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.top-bar,
+.hud,
+.tips {
+  background: color-mix(in oklab, var(--panel), transparent 15%);
+  border: 1px solid color-mix(in oklab, var(--line), black 20%);
+  border-radius: 12px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.title-wrap h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.title-wrap p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  opacity: 0.9;
+}
+
+.buttons,
+.overlay-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn,
+.lane-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: #264a7a;
+  color: #fff;
+}
+
+.btn:active,
+.lane-btn:active {
+  transform: scale(0.98);
+}
+
+.btn.danger {
+  background: #95363e;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+
+.hud-item {
+  background: color-mix(in oklab, #1d3457, transparent 15%);
+  border-radius: 8px;
+  padding: 6px 8px;
+  border: 1px solid #365987;
+}
+
+.hud-item span {
+  display: block;
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+.hud-item strong {
+  font-size: 0.96rem;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-height: min(78vh, 680px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #274977;
+}
+
+#viewport {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 560px);
+  min-height: 280px;
+  touch-action: none;
+  background: #7a9abf;
+}
+
+#viewport canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lane-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lane-btn {
+  background: #0f2747;
+  border: 1px solid #4f81c8;
+}
+
+.tips {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  opacity: 0.95;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(7 12 22 / 78%);
+  display: grid;
+  place-items: center;
+  z-index: 99;
+}
+
+.overlay.hidden,
+.hidden {
+  display: none !important;
+}
+
+.panel {
+  width: min(90vw, 420px);
+  padding: 16px;
+  border-radius: 12px;
+  background: #1b3357;
+  border: 1px solid #4d79b5;
+}
+
+.panel h2 {
+  margin: 0 0 6px;
+}
+
+.panel p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .btn,
+  .lane-btn {
+    font-size: 0.78rem;
+    padding: 7px 10px;
+  }
+}

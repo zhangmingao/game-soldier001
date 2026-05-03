@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <title>士兵001号</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <header class="top-bar">
+        <div class="title-wrap">
+          <h1>士兵001号</h1>
+          <p id="statusText">准备战斗</p>
+        </div>
+        <div class="buttons">
+          <button id="pauseBtn" class="btn">暂停</button>
+          <button id="restartBtn" class="btn">重开本关</button>
+          <button id="quitBtn" class="btn danger">退出</button>
+        </div>
+      </header>
+
+      <section class="hud">
+        <div class="hud-item"><span>关卡</span><strong id="levelText">1 / 5</strong></div>
+        <div class="hud-item"><span>玩家血量</span><strong id="playerHpText">5 / 5</strong></div>
+        <div class="hud-item"><span>士兵数量</span><strong id="soldierCountText">1</strong></div>
+        <div class="hud-item"><span>武器</span><strong id="weaponText">步枪</strong></div>
+        <div class="hud-item"><span>每秒伤害</span><strong id="dpsText">5</strong></div>
+        <div class="hud-item"><span>本关用时</span><strong id="timeText">00:00</strong></div>
+      </section>
+
+      <main class="canvas-wrap">
+        <div id="viewport" aria-label="游戏三维画面"></div>
+        <div class="lane-controls">
+          <button id="leftLaneBtn" class="lane-btn">切到左路</button>
+          <button id="rightLaneBtn" class="lane-btn">切到右路</button>
+        </div>
+      </main>
+
+      <footer class="tips">
+        <p>
+          操作：左右切路（士兵会跑过去），射击自动进行。优先击破增益/减益物体。
+          <a href="./admin.html" style="color: #8ec8ff; margin-left: 8px">数值后台</a>
+          · 真 3D 使用 ES Module + CDN，请用本地静态服务打开（见 README）。
+        </p>
+      </footer>
+    </div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 id="overlayTitle">游戏暂停</h2>
+        <p id="overlayDesc">你可以继续战斗或重开本关。</p>
+        <div class="overlay-actions">
+          <button id="resumeBtn" class="btn">继续</button>
+          <button id="overlayRestartBtn" class="btn">重开本关</button>
+          <button id="nextLevelBtn" class="btn hidden">下一关</button>
+          <button id="overlayQuitBtn" class="btn danger">退出</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./game-config.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
